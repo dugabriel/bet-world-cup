@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPA 2026 BOLÃO IPAAS</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <% if (typeof user !== 'undefined' && user) { %>
+      <header class="navbar">
+        <div class="nav-brand">
+          <a href="/">
+            <i class="fa-solid fa-trophy brand-icon"></i>
+            <span>COPA <span class="accent-gold">2026</span> BOLÃO IPAAS</span>
+          </a>
+        </div>
+        <nav class="nav-links">
+          <a href="/" class="nav-item"><i class="fa-solid fa-square-poll-horizontal"></i> Painel</a>
+          <a href="/rules" class="nav-item"><i class="fa-solid fa-circle-info"></i> Regulamento</a>
+          <% if (user.isAdmin) { %>
+            <a href="/admin" class="nav-item admin-badge"><i class="fa-solid fa-gear"></i> Admin</a>
+          <% } %>
+        </nav>
+        <div class="user-profile">
+          <div class="points-badge">
+            <span class="points-number"><%= user.points %></span>
+            <span class="points-lbl">Pts</span>
+          </div>
+          <% if (user.avatarUrl) { %>
+            <img src="<%= user.avatarUrl %>" alt="<%= user.displayName %>" class="user-avatar">
+          <% } else { %>
+            <div class="user-avatar-placeholder"><%= user.displayName.charAt(0).toUpperCase() %></div>
+          <% } %>
+          <div class="user-info-dropdown">
+            <div class="user-name"><%= user.displayName %></div>
+            <div class="user-email"><%= user.email %></div>
+            <hr class="dropdown-divider">
+            <a href="/auth/logout" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+          </div>
+        </div>
+      </header>
+    <% } %>
+    <main class="content-wrapper">

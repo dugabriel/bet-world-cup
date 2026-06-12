@@ -1,0 +1,141 @@
+<%- include('partials/header') %>
+
+<div class="dashboard-container">
+  <!-- Tabs Navigation -->
+  <div class="main-tabs glass-card">
+    <button class="tab-btn active" onclick="switchMainTab('jogos-tab')">
+      <i class="fa-regular fa-calendar-days"></i> Jogos & Palpites
+    </button>
+    <button class="tab-btn" onclick="switchMainTab('ranking-tab')">
+      <i class="fa-solid fa-ranking-star"></i> Classificação Geral
+    </button>
+  </div>
+
+  <!-- Content Sections -->
+  <div id="jogos-tab" class="tab-content active">
+    <!-- Sub-tabs for tournament stages -->
+    <div class="stage-tabs-wrapper glass-card">
+      <div class="stage-tabs-row">
+        <button class="stage-tab-btn active" data-stage="groups_all" onclick="switchStage('groups_all')">Fase de Grupos</button>
+        <button class="stage-tab-btn" data-stage="round_32" onclick="switchStage('round_32')">32-Avos</button>
+        <button class="stage-tab-btn" data-stage="round_16" onclick="switchStage('round_16')">Oitavas</button>
+        <button class="stage-tab-btn" data-stage="quarter_final" onclick="switchStage('quarter_final')">Quartas</button>
+        <button class="stage-tab-btn" data-stage="semi_final" onclick="switchStage('semi_final')">Semifinal</button>
+        <button class="stage-tab-btn" data-stage="finals" onclick="switchStage('finals')">Finais</button>
+      </div>
+    </div>
+
+    <!-- Match lists for each stage -->
+    <div class="matches-display-area">
+      <!-- All Group Stage matches in chronological order -->
+      <div id="stage-groups_all" class="stage-matches-container active">
+        <div class="matches-grid">
+          <% matches.filter(m => m.stage === 'group').forEach(match => { %>
+            <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- Knockouts -->
+      <% ['round_32', 'round_16', 'quarter_final', 'semi_final'].forEach(stage => { %>
+        <div id="stage-<%= stage %>" class="stage-matches-container">
+          <h2 class="stage-title">
+            <%= stage === 'round_32' ? 'Dezesseis-avos de Final (Rodada de 32)' : '' %>
+            <%= stage === 'round_16' ? 'Oitavas de Final' : '' %>
+            <%= stage === 'quarter_final' ? 'Quartas de Final' : '' %>
+            <%= stage === 'semi_final' ? 'Semifinais' : '' %>
+          </h2>
+          <div class="matches-grid">
+            <% matches.filter(m => m.stage === stage).forEach(match => { %>
+              <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+
+      <!-- Finals (Final and Third Place) -->
+      <div id="stage-finals" class="stage-matches-container">
+        <h2 class="stage-title">Decisões Finais</h2>
+        <div class="matches-grid">
+          <% matches.filter(m => m.stage === 'third_place' || m.stage === 'final').forEach(match => { %>
+            <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ranking-tab" class="tab-content">
+    <div class="leaderboard-wrapper glass-card">
+      <div class="leaderboard-header">
+        <h2><i class="fa-solid fa-trophy text-gold"></i> Classificação dos Participantes</h2>
+        <p>Acompanhe quem está liderando a corrida de palpites.</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th class="text-center">Posição</th>
+              <th>Participante</th>
+              <th class="text-center">Palpites</th>
+              <th class="text-center">Pontos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% leaderboard.forEach((p, index) => { %>
+              <tr class="<%= p._id.toString() === user._id.toString() ? 'current-user-row' : '' %>">
+                <td class="text-center pos-col">
+                  <% if (index === 0) { %>
+                    <span class="medal gold"><i class="fa-solid fa-medal"></i></span>
+                  <% } else if (index === 1) { %>
+                    <span class="medal silver"><i class="fa-solid fa-medal"></i></span>
+                  <% } else if (index === 2) { %>
+                    <span class="medal bronze"><i class="fa-solid fa-medal"></i></span>
+                  <% } else { %>
+                    <span class="position-number"><%= index + 1 %>º</span>
+                  <% } %>
+                </td>
+                <td>
+                  <div class="player-cell">
+                    <% if (p.avatarUrl) { %>
+                      <img src="<%= p.avatarUrl %>" alt="<%= p.displayName %>" class="player-avatar">
+                    <% } else { %>
+                      <div class="player-avatar-placeholder"><%= p.displayName.charAt(0).toUpperCase() %></div>
+                    <% } %>
+                    <div class="player-details">
+                      <span class="player-name"><%= p.displayName %></span>
+                      <% if (p.isAdmin) { %>
+                        <span class="badge badge-admin">Admin</span>
+                      <% } %>
+                      <% if (p._id.toString() === user._id.toString() ? 'current-user-row' : '') { %>
+                        <span class="badge badge-you">Você</span>
+                      <% } %>
+                    </div>
+                  </div>
+                </td>
+                <!-- Placeholders or counts can be shown here -->
+                <td class="text-center text-muted">
+                  <i class="fa-solid fa-circle-check"></i> Ativos
+                </td>
+                <td class="text-center points-col">
+                  <strong><%= p.points %></strong> <span class="pts-unit">pts</span>
+                </td>
+              </tr>
+            <% }) %>
+            <% if (leaderboard.length === 0) { %>
+              <tr>
+                <td colspan="4" class="text-center py-4 text-muted">Nenhum participante registrado ainda.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast for visual notification -->
+<div id="toast" class="toast hidden"></div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,97 @@
+<%
+  const hasResult = match.status === 'finished';
+  const formattedDate = new Date(match.date).toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'America/Sao_Paulo'
+  });
+%>
+
+<div class="admin-match-card glass-card <%= hasResult ? 'admin-match-completed' : '' %>">
+  <!-- Card Header -->
+  <div class="admin-card-header">
+    <span class="match-number">Jogo <%= match.matchNumber %></span>
+    <span class="match-date"><%= formattedDate %></span>
+    <% if (hasResult) { %>
+      <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Lançado</span>
+    <% } else { %>
+      <span class="badge badge-pending"><i class="fa-solid fa-circle-pause"></i> Pendente</span>
+    <% } %>
+  </div>
+
+  <form action="/admin/matches/<%= match._id %>" method="POST" class="admin-score-form">
+    <!-- Card Teams Row -->
+    <div class="admin-teams-row">
+      <!-- Team A -->
+      <div class="admin-team team-a">
+        <% if (match.teamA_code) { %>
+          <img src="https://flagcdn.com/w80/<%= match.teamA_code %>.png" alt="<%= match.teamA %>" class="admin-flag">
+        <% } else { %>
+          <div class="admin-flag-placeholder"><i class="fa-solid fa-earth-americas"></i></div>
+        <% } %>
+        <span class="admin-team-name" title="<%= match.teamA %>"><%= match.teamA %></span>
+      </div>
+
+      <!-- Inputs -->
+      <div class="admin-score-inputs">
+        <input type="number" name="scoreA" class="form-input score-input" required min="0" placeholder="-" 
+               value="<%= match.scoreA !== null ? match.scoreA : '' %>"
+               id="scoreA-<%= match.matchNumber %>"
+               oninput="checkTie('<%= match.matchNumber %>', '<%= match.stage %>')">
+        
+        <span class="score-divider">x</span>
+        
+        <input type="number" name="scoreB" class="form-input score-input" required min="0" placeholder="-"
+               value="<%= match.scoreB !== null ? match.scoreB : '' %>"
+               id="scoreB-<%= match.matchNumber %>"
+               oninput="checkTie('<%= match.matchNumber %>', '<%= match.stage %>')">
+      </div>
+
+      <!-- Team B -->
+      <div class="admin-team team-b">
+        <% if (match.teamB_code) { %>
+          <img src="https://flagcdn.com/w80/<%= match.teamB_code %>.png" alt="<%= match.teamB %>" class="admin-flag">
+        <% } else { %>
+          <div class="admin-flag-placeholder"><i class="fa-solid fa-earth-americas"></i></div>
+        <% } %>
+        <span class="admin-team-name" title="<%= match.teamB %>"><%= match.teamB %></span>
+      </div>
+    </div>
+
+    <!-- Conditional Penalty Shootout Section for Knockouts -->
+    <% if (match.stage !== 'group') { %>
+      <% 
+        const isTie = match.scoreA !== null && match.scoreA === match.scoreB;
+      %>
+      <div class="admin-penalty-box" id="penalty-box-<%= match.matchNumber %>" style="<%= isTie ? 'display: block;' : 'display: none;' %>">
+        <div class="penalty-box-title"><i class="fa-solid fa-square-poll-vertical"></i> Pênaltis Requeridos (Empate)</div>
+        <div class="penalty-inputs-row">
+          <div class="penalty-team-label"><%= match.teamA %>:</div>
+          <input type="number" name="penaltyA" class="form-input penalty-input" min="0" placeholder="Pênaltis A"
+                 value="<%= match.penaltyA !== null ? match.penaltyA : '' %>"
+                 id="penaltyA-<%= match.matchNumber %>"
+                 <%= isTie ? 'required' : '' %>>
+          <span>x</span>
+          <input type="number" name="penaltyB" class="form-input penalty-input" min="0" placeholder="Pênaltis B"
+                 value="<%= match.penaltyB !== null ? match.penaltyB : '' %>"
+                 id="penaltyB-<%= match.matchNumber %>"
+                 <%= isTie ? 'required' : '' %>>
+          <div class="penalty-team-label text-right"><%= match.teamB %>:</div>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- Submit Button -->
+    <div class="admin-form-actions">
+      <button type="submit" class="btn btn-save-result <%= hasResult ? 'btn-update' : '' %>">
+        <% if (hasResult) { %>
+          <i class="fa-solid fa-arrows-rotate"></i> Atualizar Resultado
+        <% } else { %>
+          <i class="fa-solid fa-circle-check"></i> Lançar Resultado
+        <% } %>
+      </button>
+    </div>
+  </form>
+</div>

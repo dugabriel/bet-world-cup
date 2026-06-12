@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<div class="error-container glass-card">
+  <div class="error-icon-wrapper">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+  </div>
+  <h1 class="error-title">Oops! Ocorreu um erro</h1>
+  <p class="error-message"><%= typeof message !== 'undefined' ? message : 'Algo deu errado no servidor. Tente novamente mais tarde.' %></p>
+  <div class="error-actions">
+    <a href="/" class="btn btn-primary"><i class="fa-solid fa-home"></i> Voltar ao Início</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

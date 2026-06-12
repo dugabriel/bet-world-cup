@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<div class="admin-container">
+  <div class="page-header admin-header glass-card">
+    <div>
+      <h1 class="page-title"><i class="fa-solid fa-gears page-title-icon"></i> Painel do Administrador</h1>
+      <p class="page-subtitle">Insira os resultados oficiais das partidas para calcular os pontos e avançar as chaves.</p>
+    </div>
+    <div class="admin-actions">
+      <form action="/admin/seed-reset" method="POST" onsubmit="return confirm('ATENÇÃO: Isso irá apagar todas as apostas dos usuários, resetar a pontuação de todos para zero e recriar os 104 jogos da tabela. Deseja continuar?')">
+        <button type="submit" class="btn btn-danger">
+          <i class="fa-solid fa-rotate-left"></i> Reiniciar Todo o Torneio
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <% if (successMsg) { %>
+    <div class="alert alert-success">
+      <i class="fa-solid fa-circle-check"></i> <%= successMsg %>
+    </div>
+  <% } %>
+
+  <% if (errorMsg) { %>
+    <div class="alert alert-danger">
+      <i class="fa-solid fa-circle-exclamation"></i> <%= errorMsg %>
+    </div>
+  <% } %>
+
+  <!-- Stage filter tabs (same as dashboard for quick navigation) -->
+  <div class="stage-tabs-wrapper glass-card">
+    <div class="stage-section-title">Fase de Grupos</div>
+    <div class="stage-tabs-row groups-row">
+      <% ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'].forEach(group => { %>
+        <button class="stage-tab-btn <%= group === 'A' ? 'active' : '' %>" data-stage="group-<%= group %>" onclick="switchStage('group-<%= group %>')">
+          Grp <%= group %>
+        </button>
+      <% }) %>
+    </div>
+
+    <div class="stage-section-title">Mata-Mata</div>
+    <div class="stage-tabs-row knockouts-row">
+      <button class="stage-tab-btn" data-stage="round_32" onclick="switchStage('round_32')">32-Avos</button>
+      <button class="stage-tab-btn" data-stage="round_16" onclick="switchStage('round_16')">Oitavas</button>
+      <button class="stage-tab-btn" data-stage="quarter_final" onclick="switchStage('quarter_final')">Quartas</button>
+      <button class="stage-tab-btn" data-stage="semi_final" onclick="switchStage('semi_final')">Semifinal</button>
+      <button class="stage-tab-btn" data-stage="finals" onclick="switchStage('finals')">Finais</button>
+    </div>
+  </div>
+
+  <div class="admin-matches-list">
+    <!-- Group Stages -->
+    <% ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'].forEach(group => { %>
+      <div id="stage-group-<%= group %>" class="stage-matches-container <%= group === 'A' ? 'active' : '' %>">
+        <h2 class="stage-title">Resultados - Grupo <%= group %></h2>
+        <div class="admin-grid">
+          <% matches.filter(m => m.stage === 'group' && m.groupName === group).forEach(match => { %>
+            <%- include('partials/admin_match_card', { match: match }) %>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+
+    <!-- Knockouts -->
+    <% ['round_32', 'round_16', 'quarter_final', 'semi_final'].forEach(stage => { %>
+      <div id="stage-<%= stage %>" class="stage-matches-container">
+        <h2 class="stage-title">
+          Resultados - 
+          <%= stage === 'round_32' ? 'Dezesseis-avos de Final (32-Avos)' : '' %>
+          <%= stage === 'round_16' ? 'Oitavas de Final' : '' %>
+          <%= stage === 'quarter_final' ? 'Quartas de Final' : '' %>
+          <%= stage === 'semi_final' ? 'Semifinais' : '' %>
+        </h2>
+        <div class="admin-grid">
+          <% matches.filter(m => m.stage === stage).forEach(match => { %>
+            <%- include('partials/admin_match_card', { match: match }) %>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+
+    <!-- Finals (Final and Third Place) -->
+    <div id="stage-finals" class="stage-matches-container">
+      <h2 class="stage-title">Resultados - Decisões Finais</h2>
+      <div class="admin-grid">
+        <% matches.filter(m => m.stage === 'third_place' || m.stage === 'final').forEach(match => { %>
+          <%- include('partials/admin_match_card', { match: match }) %>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

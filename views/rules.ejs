@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+<div class="rules-container">
+  <div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-circle-info page-title-icon"></i> Regulamento do Bolão</h1>
+    <p class="page-subtitle">Entenda como funciona o sistema de pontuação e as regras da Copa do Mundo 2026.</p>
+  </div>
+
+  <div class="rules-grid">
+    <!-- Points Section -->
+    <div class="rules-card glass-card">
+      <h2><i class="fa-solid fa-star card-icon text-gold"></i> Sistema de Pontos</h2>
+      <p>A pontuação é distribuída por partida conforme a precisão do seu palpite:</p>
+      
+      <div class="rule-points-list">
+        <div class="rule-point-item">
+          <div class="points-circle points-5">5</div>
+          <div class="point-desc">
+            <h3>Placar Exato</h3>
+            <p>Você acertou exatamente o placar do jogo. Exemplo: Palpite: 2x1 | Resultado: 2x1.</p>
+          </div>
+        </div>
+
+        <div class="rule-point-item">
+          <div class="points-circle points-3">3</div>
+          <div class="point-desc">
+            <h3>Resultado Correto (Vencedor ou Empate)</h3>
+            <p>Você acertou qual time venceu (ou se empatou), mas errou o placar exato. Exemplo: Palpite: 2x1 | Resultado: 1x0 ou 3x2.</p>
+          </div>
+        </div>
+
+        <div class="rule-point-item">
+          <div class="points-circle points-0">0</div>
+          <div class="point-desc">
+            <h3>Erro de Resultado</h3>
+            <p>Você errou o vencedor ou o empate. Exemplo: Palpite: 1x1 | Resultado: 2x1.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="rules-card glass-card">
+      <h2><i class="fa-solid fa-shield-halved card-icon text-green"></i> Regras Gerais</h2>
+      <ul class="general-rules-list">
+        <li>
+          <i class="fa-solid fa-lock text-gold"></i>
+          <div>
+            <strong>Fechamento dos Palpites:</strong>
+            <p>Os palpites de cada partida fecham automaticamente no horário de início do jogo. Nenhum palpite pode ser criado ou alterado após o início.</p>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-clock-rotate-left text-blue"></i>
+          <div>
+            <strong>Tempo Regulamentar:</strong>
+            <p>Para fins de pontuação do bolão, vale o resultado do **tempo regulamentar + prorrogação** (se houver). Pênaltis não contam para o placar final do palpite (apenas definem qual time avança de chave no chaveamento).</p>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-diagram-next text-green"></i>
+          <div>
+            <strong>Chaveamento do Mata-mata:</strong>
+            <p>À medida que a fase de grupos termina, o sistema calcula os classificados (1º e 2º de cada grupo + 8 melhores 3º colocados) e preenche automaticamente as chaves dos 32 avos de final. A partir daí, cada jogo encerrado envia o vencedor para a próxima fase em tempo real.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

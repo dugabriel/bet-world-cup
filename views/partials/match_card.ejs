@@ -1,0 +1,132 @@
+<% 
+  const isLocked = currentDate >= match.date; 
+  const bet = userBetsMap[match._id.toString()];
+  const hasBet = bet !== undefined;
+  
+  // Format date in Brasilia timezone (BRT = UTC-3)
+  const formattedDate = new Date(match.date).toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'America/Sao_Paulo'
+  });
+%>
+
+<div class="match-card glass-card <%= isLocked ? 'match-locked' : '' %> <%= match.status === 'finished' ? 'match-finished' : '' %>">
+  <!-- Card Header -->
+  <div class="match-card-header">
+    <span class="match-number">Jogo <%= match.matchNumber %></span>
+    <span class="match-stage">
+      <%= match.stage === 'group' ? 'Grupo ' + match.groupName : '' %>
+      <%= match.stage === 'round_32' ? '32-Avos' : '' %>
+      <%= match.stage === 'round_16' ? 'Oitavas' : '' %>
+      <%= match.stage === 'quarter_final' ? 'Quartas' : '' %>
+      <%= match.stage === 'semi_final' ? 'Semifinal' : '' %>
+      <%= match.stage === 'third_place' ? '3º Lugar' : '' %>
+      <%= match.stage === 'final' ? 'Final' : '' %>
+    </span>
+  </div>
+
+  <!-- Card Body: Teams and Scores -->
+  <div class="match-card-body">
+    <!-- Team A -->
+    <div class="team-column team-a">
+      <div class="flag-wrapper">
+        <% if (match.teamA_code) { %>
+          <img src="https://flagcdn.com/w80/<%= match.teamA_code %>.png" alt="<%= match.teamA %>" class="team-flag">
+        <% } else { %>
+          <div class="flag-placeholder"><i class="fa-solid fa-earth-americas"></i></div>
+        <% } %>
+      </div>
+      <span class="team-name" title="<%= match.teamA %>"><%= match.teamA %></span>
+    </div>
+
+    <!-- Scores / Inputs -->
+    <div class="match-vs-area">
+      <% if (match.status === 'finished') { %>
+        <!-- Real match result -->
+        <div class="real-result-display">
+          <span class="real-score"><%= match.scoreA %></span>
+          <span class="score-divider">x</span>
+          <span class="real-score"><%= match.scoreB %></span>
+        </div>
+        <% if (match.penaltyA !== null && match.penaltyB !== null) { %>
+          <div class="penalty-display">
+            (<%= match.penaltyA %> x <%= match.penaltyB %> pen)
+          </div>
+        <% } %>
+      <% } else { %>
+        <!-- VS label -->
+        <span class="vs-label">VS</span>
+      <% } %>
+    </div>
+
+    <!-- Team B -->
+    <div class="team-column team-b">
+      <div class="flag-wrapper">
+        <% if (match.teamB_code) { %>
+          <img src="https://flagcdn.com/w80/<%= match.teamB_code %>.png" alt="<%= match.teamB %>" class="team-flag">
+        <% } else { %>
+          <div class="flag-placeholder"><i class="fa-solid fa-earth-americas"></i></div>
+        <% } %>
+      </div>
+      <span class="team-name" title="<%= match.teamB %>"><%= match.teamB %></span>
+    </div>
+  </div>
+
+  <!-- Card Betting Section -->
+  <div class="match-card-bet-section">
+    <% if (!isLocked) { %>
+      <!-- Active Betting Form -->
+      <form class="bet-form" onsubmit="saveBet(event, '<%= match._id %>')">
+        <input type="hidden" name="matchId" value="<%= match._id %>">
+        <div class="bet-inputs-row">
+          <input type="number" name="scoreA" class="bet-input" min="0" required placeholder="0" value="<%= hasBet ? bet.scoreA : '' %>">
+          <span class="bet-divider">x</span>
+          <input type="number" name="scoreB" class="bet-input" min="0" required placeholder="0" value="<%= hasBet ? bet.scoreB : '' %>">
+        </div>
+        <button type="submit" class="btn btn-save-bet" title="Salvar Palpite">
+          <i class="fa-solid fa-floppy-disk"></i> Salvar
+        </button>
+      </form>
+    <% } else { %>
+      <!-- Locked Bet View -->
+      <div class="locked-bet-display">
+        <div class="locked-badge">
+          <i class="fa-solid fa-lock"></i> Palpites Encerrados
+        </div>
+        <div class="your-prediction">
+          <span class="pred-lbl">Seu palpite:</span>
+          <% if (hasBet) { %>
+            <span class="pred-values"><%= bet.scoreA %> x <%= bet.scoreB %></span>
+          <% } else { %>
+            <span class="pred-values no-bet">Nenhum</span>
+          <% } %>
+        </div>
+
+        <% if (match.status === 'finished') { %>
+          <div class="points-result-badge points-<%= hasBet ? bet.pointsEarned : 0 %>">
+            <% if (hasBet) { %>
+              <% if (bet.pointsEarned === 5) { %>
+                <i class="fa-solid fa-star text-gold"></i> +5 Pontos (Placar Cheio)
+              <% } else if (bet.pointsEarned === 3) { %>
+                <i class="fa-solid fa-circle-check text-green"></i> +3 Pontos (Vencedor)
+              <% } else { %>
+                <i class="fa-solid fa-circle-xmark"></i> +0 Pontos
+              <% } %>
+            <% } else { %>
+              <i class="fa-solid fa-circle-minus"></i> 0 Pontos (Sem Aposta)
+            <% } %>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Card Footer -->
+  <div class="match-card-footer">
+    <span class="match-date"><i class="fa-regular fa-clock"></i> <%= formattedDate %></span>
+    <span class="match-venue" title="<%= match.venue %>"><i class="fa-solid fa-location-dot"></i> <%= match.venue.split(' - ')[0] %></span>
+  </div>
+</div>
