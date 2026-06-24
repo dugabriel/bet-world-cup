@@ -89,22 +89,25 @@ router.post('/admin/matches/:id', ensureAdmin, async (req, res) => {
 });
 
 router.post('/admin/seed-reset', ensureAdmin, async (req, res) => {
-  try {
-    // Clear all matches and bets
-    await Match.deleteMany({});
-    await Bet.deleteMany({});
+  // This route is currently disabled for safety reasons. Uncomment the code below to enable it, but be cautious as it will delete all matches, bets, and reset user points.
+  // DONT DELETE ANY MONGODB
+  
+  // try {
+  //   // Clear all matches and bets
+  //   await Match.deleteMany({});
+  //   await Bet.deleteMany({});
     
-    // Reset all user points to zero
-    await User.updateMany({}, { points: 0 });
+  //   // Reset all user points to zero
+  //   await User.updateMany({}, { points: 0 });
 
-    // Seed matches again
-    await seedMatches();
+  //   // Seed matches again
+  //   await seedMatches();
 
-    res.redirect(`/admin?success=${encodeURIComponent('Copa do Mundo resetada e repopulada com sucesso!')}`);
-  } catch (err) {
-    console.error(err);
-    res.redirect(`/admin?error=${encodeURIComponent('Erro ao resetar o torneio.')}`);
-  }
+  //   res.redirect(`/admin?success=${encodeURIComponent('Copa do Mundo resetada e repopulada com sucesso!')}`);
+  // } catch (err) {
+  //   console.error(err);
+  //   res.redirect(`/admin?error=${encodeURIComponent('Erro ao resetar o torneio.')}`);
+  // }
 });
 
 module.exports = router;

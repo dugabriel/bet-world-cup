@@ -104,7 +104,9 @@
                       <div class="player-avatar-placeholder"><%= p.displayName.charAt(0).toUpperCase() %></div>
                     <% } %>
                     <div class="player-details">
-                      <span class="player-name"><%= p.displayName %></span>
+                      <a href="/ranking/<%= p._id %>" class="player-name-link" title="Ver palpites já encerrados de <%= p.displayName %>">
+                        <span class="player-name"><%= p.displayName %></span>
+                      </a>
                       <% if (p.isAdmin) { %>
                         <span class="badge badge-admin">Admin</span>
                       <% } %>

@@ -1,0 +1,97 @@
+<%- include('partials/header') %>
+
+<div class="user-bets-container">
+  <div class="user-bets-header glass-card">
+    <div class="user-bets-user">
+      <% if (selectedUser.avatarUrl) { %>
+        <img src="<%= selectedUser.avatarUrl %>" alt="<%= selectedUser.displayName %>" class="player-avatar">
+      <% } else { %>
+        <div class="player-avatar-placeholder"><%= selectedUser.displayName.charAt(0).toUpperCase() %></div>
+      <% } %>
+
+      <div class="user-bets-title">
+        <h1>Palpites encerrados de <%= selectedUser.displayName %></h1>
+        <p>Exibe apenas palpites de jogos que ja passaram.</p>
+      </div>
+    </div>
+
+    <div class="user-bets-stats">
+      <div class="user-bets-stat">
+        <span class="user-bets-stat-label">Jogos listados</span>
+        <span class="user-bets-stat-value"><%= bets.length %></span>
+      </div>
+      <div class="user-bets-stat">
+        <span class="user-bets-stat-label">Pontos no recorte</span>
+        <span class="user-bets-stat-value"><%= totalPoints %> pts</span>
+      </div>
+      <a href="/" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Voltar ao painel
+      </a>
+    </div>
+  </div>
+
+  <div class="user-bets-table-card glass-card">
+    <div class="table-responsive">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Data</th>
+            <th>Fase</th>
+            <th>Partida</th>
+            <th class="text-center">Palpite</th>
+            <th class="text-center">Resultado</th>
+            <th class="text-center">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (bets.length === 0) { %>
+            <tr>
+              <td colspan="7" class="text-center py-4 text-muted">Nenhum palpite em jogos passados para este participante.</td>
+            </tr>
+          <% } %>
+
+          <% bets.forEach(bet => { %>
+            <% const match = bet.matchId; %>
+            <% const playedAt = new Date(match.date).toLocaleString('pt-BR', {
+              day: '2-digit',
+              month: '2-digit',
+              year: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit',
+              timeZone: 'America/Sao_Paulo'
+            }); %>
+
+            <% const pointsClass = bet.pointsEarned === null
+              ? 'points-pending'
+              : (bet.pointsEarned === 5
+                ? 'points-hit'
+                : (bet.pointsEarned === 3 ? 'points-ok' : 'points-miss')); %>
+
+            <tr>
+              <td>#<%= match.matchNumber %></td>
+              <td><%= playedAt %></td>
+              <td><%= stageLabels[match.stage] || match.stage %></td>
+              <td><strong><%= match.teamA %></strong> x <strong><%= match.teamB %></strong></td>
+              <td class="text-center"><strong><%= bet.scoreA %> x <%= bet.scoreB %></strong></td>
+              <td class="text-center">
+                <% if (match.status === 'finished' && match.scoreA !== null && match.scoreB !== null) { %>
+                  <span class="result-score"><%= match.scoreA %> x <%= match.scoreB %></span>
+                <% } else { %>
+                  <span class="result-score pending">Aguardando</span>
+                <% } %>
+              </td>
+              <td class="text-center">
+                <span class="points-pill <%= pointsClass %>">
+                  <%= bet.pointsEarned === null ? '-' : bet.pointsEarned %>
+                </span>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
