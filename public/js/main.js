@@ -83,6 +83,113 @@ async function saveBet(event, matchId) {
   }
 }
 
+function renderChampionPreview(teamName, teamCode) {
+  const preview = document.getElementById('champion-preview');
+  if (!preview) return;
+
+  preview.innerHTML = '';
+
+  if (!teamName) {
+    preview.classList.remove('has-selection');
+    const placeholder = document.createElement('div');
+    placeholder.className = 'champion-preview-placeholder';
+    placeholder.innerHTML = '<i class="fa-solid fa-flag"></i>';
+
+    const label = document.createElement('span');
+    label.className = 'champion-preview-name';
+    label.textContent = 'Nenhuma seleção escolhida ainda';
+
+    preview.append(placeholder, label);
+    return;
+  }
+
+  preview.classList.add('has-selection');
+
+  if (teamCode) {
+    const flag = document.createElement('img');
+    flag.className = 'champion-preview-flag';
+    flag.src = `https://flagcdn.com/w80/${teamCode}.png`;
+    flag.alt = teamName;
+    preview.appendChild(flag);
+  } else {
+    const fallback = document.createElement('div');
+    fallback.className = 'champion-preview-placeholder';
+    fallback.innerHTML = '<i class="fa-solid fa-earth-americas"></i>';
+    preview.appendChild(fallback);
+  }
+
+  const teamLabel = document.createElement('span');
+  teamLabel.className = 'champion-preview-name';
+  teamLabel.textContent = teamName;
+  preview.appendChild(teamLabel);
+}
+
+function updateChampionPreview(selectEl) {
+  if (!selectEl) return;
+
+  const selectedOption = selectEl.options[selectEl.selectedIndex];
+  const teamName = selectedOption?.dataset?.teamName || '';
+  const teamCode = (selectedOption?.dataset?.teamCode || '').toLowerCase();
+
+  renderChampionPreview(teamName, teamCode);
+}
+
+async function saveChampionBet(event) {
+  event.preventDefault();
+
+  const form = event.target;
+  const select = form.querySelector('#champion-team-select');
+  const btn = form.querySelector('button[type="submit"]');
+  const selectedOption = select.options[select.selectedIndex];
+  const teamName = selectedOption?.dataset?.teamName || '';
+
+  if (!teamName) {
+    showToast('Selecione uma seleção para salvar o palpite.', 'error');
+    select.classList.add('input-error');
+    return;
+  }
+
+  const originalHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Salvando';
+  select.classList.remove('input-success', 'input-error');
+
+  try {
+    const response = await fetch('/bets/champion', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ teamName })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      const savedTeamName = data.championBet?.teamName || teamName;
+      const savedTeamCode = (data.championBet?.teamCode || selectedOption?.dataset?.teamCode || '').toLowerCase();
+
+      renderChampionPreview(savedTeamName, savedTeamCode);
+      select.classList.add('input-success');
+      showToast(data.message, 'success');
+
+      setTimeout(() => {
+        select.classList.remove('input-success');
+      }, 1500);
+    } else {
+      showToast(data.message, 'error');
+      select.classList.add('input-error');
+    }
+  } catch (err) {
+    console.error(err);
+    showToast('Erro de conexão ao salvar palpite de campeão.', 'error');
+    select.classList.add('input-error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHtml;
+  }
+}
+
 // Real-time check for ties in administrative page to toggle penalty shootouts
 function checkTie(matchNumber, stage) {
   if (stage === 'group') return;

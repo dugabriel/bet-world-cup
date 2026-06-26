@@ -22,6 +22,7 @@
         <button class="stage-tab-btn" data-stage="quarter_final" onclick="switchStage('quarter_final')">Quartas</button>
         <button class="stage-tab-btn" data-stage="semi_final" onclick="switchStage('semi_final')">Semifinal</button>
         <button class="stage-tab-btn" data-stage="finals" onclick="switchStage('finals')">Finais</button>
+        <button class="stage-tab-btn" data-stage="champion" onclick="switchStage('champion')">Campeão</button>
       </div>
     </div>
 
@@ -60,6 +61,72 @@
           <% matches.filter(m => m.stage === 'third_place' || m.stage === 'final').forEach(match => { %>
             <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
           <% }) %>
+        </div>
+      </div>
+
+      <div id="stage-champion" class="stage-matches-container">
+        <h2 class="stage-title">Palpite da Seleção Campeã</h2>
+        <div class="champion-bet-card glass-card">
+          <div class="champion-bet-deadline <%= championBetWindow.isOpen ? '' : 'closed' %>">
+            <i class="fa-regular fa-clock"></i>
+            <% if (championBetWindow.isOpen) { %>
+              Você tem <strong>7 dias</strong> para fazer essa aposta.
+              <span class="champion-deadline-date">
+                O campeão desta aposta vale <strong><%= championBetPoints %> pontos</strong>.
+              </span>
+              <% if (championBetWindow.closesAt) { %>
+                <span class="champion-deadline-date">
+                  Prazo até <strong><%= championBetWindow.closesAt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }) %></strong> (BRT).
+                </span>
+              <% } %>
+            <% } else { %>
+              Janela encerrada: a aposta de campeão (vale <strong><%= championBetPoints %> pontos</strong>) ficou aberta por 7 dias.
+            <% } %>
+          </div>
+
+          <div class="champion-bet-content">
+            <form class="champion-bet-form" onsubmit="saveChampionBet(event)">
+              <label for="champion-team-select">Selecione a seleção campeã</label>
+              <select
+                id="champion-team-select"
+                class="champion-team-select"
+                name="teamName"
+                onchange="updateChampionPreview(this)"
+                <%= championBetWindow.isOpen ? '' : 'disabled' %>
+                required
+              >
+                <option value="">Escolha um time...</option>
+                <% championTeams.forEach(team => { %>
+                  <option
+                    value="<%= team.name %>"
+                    data-team-name="<%= team.name %>"
+                    data-team-code="<%= team.code %>"
+                    <%= championBet && championBet.teamName === team.name ? 'selected' : '' %>
+                  >
+                    <%= team.name %>
+                  </option>
+                <% }) %>
+              </select>
+
+              <button type="submit" class="btn btn-save-champion" <%= championBetWindow.isOpen ? '' : 'disabled' %>>
+                <i class="fa-solid fa-floppy-disk"></i> Salvar campeão
+              </button>
+            </form>
+
+            <div id="champion-preview" class="champion-preview <%= championBet ? 'has-selection' : '' %>">
+              <% if (championBet) { %>
+                <% if (championBet.teamCode) { %>
+                  <img src="https://flagcdn.com/w80/<%= championBet.teamCode %>.png" alt="<%= championBet.teamName %>" class="champion-preview-flag">
+                <% } else { %>
+                  <div class="champion-preview-placeholder"><i class="fa-solid fa-earth-americas"></i></div>
+                <% } %>
+                <span class="champion-preview-name"><%= championBet.teamName %></span>
+              <% } else { %>
+                <div class="champion-preview-placeholder"><i class="fa-solid fa-flag"></i></div>
+                <span class="champion-preview-name">Nenhuma seleção escolhida ainda</span>
+              <% } %>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -3,6 +3,9 @@ const { ensureAuthenticated } = require('./middleware');
 const Match = require('../models/Match');
 const User = require('../models/User');
 const Bet = require('../models/Bet');
+const ChampionBet = require('../models/ChampionBet');
+const AppConfig = require('../models/AppConfig');
+const { extractChampionTeams, getChampionBetWindowFromConfig, CHAMPION_BET_POINTS } = require('../services/championBetService');
 const router = express.Router();
 
 const STAGE_LABELS = {
@@ -20,6 +23,7 @@ router.get('/', ensureAuthenticated, async (req, res) => {
     const matches = await Match.find().sort({ matchNumber: 1 });
     const leaderboard = await User.find().sort({ points: -1, displayName: 1 });
     const userBets = await Bet.find({ userId: req.user._id });
+    const championBet = await ChampionBet.findOne({ userId: req.user._id }).lean();
 
     // Map bets by matchId for quick template lookup
     const userBetsMap = {};
@@ -28,12 +32,18 @@ router.get('/', ensureAuthenticated, async (req, res) => {
     });
 
     const currentDate = new Date();
+    const championTeams = extractChampionTeams(matches);
+    const championBetWindow = await getChampionBetWindowFromConfig(AppConfig, currentDate);
 
     res.render('index', {
       user: req.user,
       matches,
       leaderboard,
       userBetsMap,
+      championBet,
+      championTeams,
+      championBetWindow,
+      championBetPoints: CHAMPION_BET_POINTS,
       currentDate,
       activeTab: req.query.tab || 'group-A'
     });

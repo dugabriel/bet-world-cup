@@ -579,6 +579,131 @@ a {
   padding-left: 0.75rem;
 }
 
+.champion-bet-card {
+  padding: 1.4rem;
+}
+
+.champion-bet-deadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+.champion-bet-deadline.closed {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.champion-deadline-date {
+  color: var(--text-secondary);
+}
+
+.champion-bet-content {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(220px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.champion-bet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.champion-bet-form label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.champion-team-select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-card);
+  background: #0f172a;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.champion-team-select:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+
+.champion-team-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-save-champion {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
+  color: #fff;
+}
+
+.btn-save-champion:hover {
+  transform: translateY(-1px);
+}
+
+.champion-preview {
+  min-height: 148px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-card);
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.champion-preview.has-selection {
+  border-style: solid;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.champion-preview-flag,
+.champion-preview-placeholder {
+  width: 80px;
+  height: 56px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.champion-preview-flag {
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 18px rgba(2, 6, 23, 0.35);
+}
+
+.champion-preview-placeholder {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border-card);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.champion-preview-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
 /* ==========================================================================
    MATCH CARD
    ========================================================================== */
@@ -894,6 +1019,12 @@ a {
 .table-responsive {
   width: 100%;
   overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+  .champion-bet-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 .leaderboard-table {

@@ -2,6 +2,9 @@ const express = require('express');
 const { ensureAuthenticated } = require('./middleware');
 const Match = require('../models/Match');
 const Bet = require('../models/Bet');
+const ChampionBet = require('../models/ChampionBet');
+const AppConfig = require('../models/AppConfig');
+const { extractChampionTeams, getChampionBetWindowFromConfig, CHAMPION_BET_POINTS } = require('../services/championBetService');
 const router = express.Router();
 
 router.post('/bets', ensureAuthenticated, async (req, res) => {
@@ -53,6 +56,75 @@ router.post('/bets', ensureAuthenticated, async (req, res) => {
     return res.status(500).json({ 
       success: false, 
       message: 'Erro interno ao salvar o palpite.' 
+    });
+  }
+});
+
+router.post('/bets/champion', ensureAuthenticated, async (req, res) => {
+  try {
+    const { teamName } = req.body;
+    const selectedTeamName = (teamName || '').trim();
+
+    if (!selectedTeamName) {
+      return res.status(400).json({
+        success: false,
+        message: 'Selecione uma seleção campeã para salvar seu palpite.'
+      });
+    }
+
+    const matches = await Match.find().select('date stage teamA teamB teamA_code teamB_code').lean();
+    const championBetWindow = await getChampionBetWindowFromConfig(AppConfig, new Date());
+
+    if (!championBetWindow.isOpen) {
+      const closeLabel = championBetWindow.closesAt
+        ? championBetWindow.closesAt.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+        : 'indisponível';
+
+      return res.status(400).json({
+        success: false,
+        message: `Prazo encerrado. A aposta de campeão (vale ${CHAMPION_BET_POINTS} pontos) ficou aberta por 7 dias (até ${closeLabel}).`
+      });
+    }
+
+    const championTeams = extractChampionTeams(matches);
+    const normalizedSelectedTeam = selectedTeamName.toLowerCase();
+    const selectedTeam = championTeams.find(team => team.name.toLowerCase() === normalizedSelectedTeam);
+
+    if (!selectedTeam) {
+      return res.status(400).json({
+        success: false,
+        message: 'Seleção inválida. Escolha um time disponível na lista.'
+      });
+    }
+
+    const savedBet = await ChampionBet.findOneAndUpdate(
+      { userId: req.user._id },
+      {
+        userId: req.user._id,
+        teamName: selectedTeam.name,
+        teamCode: selectedTeam.code
+      },
+      {
+        upsert: true,
+        returnDocument: 'after',
+        runValidators: true,
+        setDefaultsOnInsert: true
+      }
+    );
+
+    return res.json({
+      success: true,
+      message: 'Palpite de campeão salvo com sucesso!',
+      championBet: {
+        teamName: savedBet.teamName,
+        teamCode: savedBet.teamCode
+      }
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({
+      success: false,
+      message: 'Erro interno ao salvar o palpite de campeão.'
     });
   }
 });
