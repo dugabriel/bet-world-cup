@@ -579,6 +579,202 @@ a {
   padding-left: 0.75rem;
 }
 
+.knockout-stage-section {
+  margin-bottom: 1.5rem;
+}
+
+.knockout-stage-subtitle {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.knockout-bracket-wrapper {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+}
+
+.knockout-bracket-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.knockout-bracket-board {
+  --k-match-h: 126px;
+  --k-gap-1: 10px;
+  --k-gap-2: calc(var(--k-match-h) + (2 * var(--k-gap-1)));
+  --k-gap-3: calc(var(--k-match-h) + (2 * var(--k-gap-2)));
+  --k-gap-4: calc(var(--k-match-h) + (2 * var(--k-gap-3)));
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  min-width: 1120px;
+}
+
+.knockout-round {
+  width: 210px;
+  flex-shrink: 0;
+}
+
+.knockout-round-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.knockout-round-matches {
+  display: flex;
+  flex-direction: column;
+}
+
+.round-32 .knockout-round-matches { gap: var(--k-gap-1); margin-top: 0; }
+.round-16 .knockout-round-matches { gap: var(--k-gap-2); margin-top: calc((var(--k-match-h) + var(--k-gap-1)) / 2); }
+.round-qf .knockout-round-matches { gap: var(--k-gap-3); margin-top: calc((var(--k-match-h) + var(--k-gap-2)) / 2); }
+.round-sf .knockout-round-matches { gap: var(--k-gap-4); margin-top: calc((var(--k-match-h) + var(--k-gap-3)) / 2); }
+.round-final .knockout-round-matches { gap: 0; margin-top: calc((var(--k-match-h) + var(--k-gap-4)) / 2); }
+
+.knockout-bracket-match {
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  height: var(--k-match-h);
+  overflow: hidden;
+}
+
+.knockout-bracket-match.finished {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.knockout-bracket-match-header {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.knockout-team-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.knockout-team-row + .knockout-team-row {
+  margin-top: 0.32rem;
+}
+
+.knockout-team-row.winner .knockout-team-name,
+.knockout-team-row.winner .knockout-team-score {
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+.knockout-team-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.knockout-team-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.knockout-team-flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.knockout-team-flag.placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--text-muted);
+  font-size: 0.55rem;
+}
+
+.knockout-team-score {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.knockout-penalty-label {
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.knockout-third-place-block {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-card);
+}
+
+.knockout-bet-block {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.knockout-bet-form {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.knockout-bet-input {
+  width: 32px;
+  height: 26px;
+  text-align: center;
+  background: #0f172a;
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.knockout-bet-divider {
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.knockout-bet-save {
+  margin-left: auto;
+  width: 28px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.knockout-bet-save:hover {
+  background: rgba(59, 130, 246, 0.35);
+}
+
+.knockout-locked-bet {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
 .champion-bet-card {
   padding: 1.4rem;
 }
@@ -1312,6 +1508,92 @@ a {
   border-color: rgba(16, 185, 129, 0.3);
 }
 
+.knockout-config-panel {
+  margin-top: 1.5rem;
+  padding: 1rem;
+}
+
+.knockout-config-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.knockout-config-panel-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.knockout-config-panel-header p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.knockout-source-note {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.knockout-source-note a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+.knockout-config-card {
+  padding: 0.9rem;
+}
+
+.knockout-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.knockout-config-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 0.4rem;
+}
+
+.knockout-config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.knockout-config-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.config-input-text,
+.config-select {
+  width: 100%;
+  height: 36px;
+  text-align: left;
+  padding: 0 0.6rem;
+  font-weight: 500;
+}
+
+.config-input-code {
+  width: 100%;
+  height: 36px;
+  text-align: left;
+  padding: 0 0.6rem;
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
 /* ==========================================================================
    RULES PAGE
    ========================================================================== */
@@ -1766,6 +2048,27 @@ a {
 
   .admin-actions button {
     width: 100%;
+  }
+
+  .knockout-config-panel-header {
+    flex-direction: column;
+  }
+
+  .knockout-config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .knockout-bracket-board {
+    --k-match-h: 120px;
+    --k-gap-1: 8px;
+    --k-gap-2: calc(var(--k-match-h) + (2 * var(--k-gap-1)));
+    --k-gap-3: calc(var(--k-match-h) + (2 * var(--k-gap-2)));
+    --k-gap-4: calc(var(--k-match-h) + (2 * var(--k-gap-3)));
+    min-width: 980px;
+  }
+
+  .knockout-round {
+    width: 190px;
   }
 
   .content-wrapper {

@@ -1,0 +1,65 @@
+<%
+  const hasRegularScore = match.scoreA !== null && match.scoreB !== null;
+  const hasPenalties = match.penaltyA !== null && match.penaltyB !== null;
+  const isFinished = match.status === 'finished' && hasRegularScore;
+  const isLocked = currentDate >= match.date;
+  const bet = userBetsMap[match._id.toString()];
+  const hasBet = bet !== undefined;
+  let winner = '';
+
+  if (isFinished) {
+    if (match.scoreA > match.scoreB) winner = 'A';
+    else if (match.scoreB > match.scoreA) winner = 'B';
+    else if (hasPenalties) winner = match.penaltyA > match.penaltyB ? 'A' : 'B';
+  }
+%>
+
+<div class="knockout-bracket-match glass-card <%= isFinished ? 'finished' : '' %>">
+  <div class="knockout-bracket-match-header">Jogo <%= match.matchNumber %></div>
+
+  <div class="knockout-team-row <%= winner === 'A' ? 'winner' : '' %>">
+    <div class="knockout-team-identity">
+      <% if (match.teamA_code) { %>
+        <img src="https://flagcdn.com/w40/<%= match.teamA_code %>.png" alt="<%= match.teamA %>" class="knockout-team-flag">
+      <% } else { %>
+        <span class="knockout-team-flag placeholder"><i class="fa-solid fa-earth-americas"></i></span>
+      <% } %>
+      <span class="knockout-team-name" title="<%= match.teamA %>"><%= match.teamA %></span>
+    </div>
+    <span class="knockout-team-score"><%= hasRegularScore ? match.scoreA : '-' %></span>
+  </div>
+
+  <div class="knockout-team-row <%= winner === 'B' ? 'winner' : '' %>">
+    <div class="knockout-team-identity">
+      <% if (match.teamB_code) { %>
+        <img src="https://flagcdn.com/w40/<%= match.teamB_code %>.png" alt="<%= match.teamB %>" class="knockout-team-flag">
+      <% } else { %>
+        <span class="knockout-team-flag placeholder"><i class="fa-solid fa-earth-americas"></i></span>
+      <% } %>
+      <span class="knockout-team-name" title="<%= match.teamB %>"><%= match.teamB %></span>
+    </div>
+    <span class="knockout-team-score"><%= hasRegularScore ? match.scoreB : '-' %></span>
+  </div>
+
+  <% if (hasPenalties) { %>
+    <div class="knockout-penalty-label">Pênaltis: <%= match.penaltyA %> x <%= match.penaltyB %></div>
+  <% } %>
+
+  <div class="knockout-bet-block">
+    <% if (!isLocked) { %>
+      <form class="knockout-bet-form" onsubmit="saveBet(event, '<%= match._id %>')">
+        <input type="number" name="scoreA" class="knockout-bet-input" min="0" required placeholder="0" value="<%= hasBet ? bet.scoreA : '' %>">
+        <span class="knockout-bet-divider">x</span>
+        <input type="number" name="scoreB" class="knockout-bet-input" min="0" required placeholder="0" value="<%= hasBet ? bet.scoreB : '' %>">
+        <button type="submit" class="knockout-bet-save" title="Salvar palpite">
+          <i class="fa-solid fa-floppy-disk"></i>
+        </button>
+      </form>
+    <% } else { %>
+      <div class="knockout-locked-bet">
+        <span>Seu palpite:</span>
+        <strong><%= hasBet ? `${bet.scoreA} x ${bet.scoreB}` : 'Nenhum' %></strong>
+      </div>
+    <% } %>
+  </div>
+</div>

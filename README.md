@@ -11,12 +11,13 @@ It also includes a Google login flow used for Antigravity testing scenarios.
 - Google OAuth login (with optional mock login for local development).
 - Tournament seeding with **104 matches** (group stage + knockout rounds).
 - Automatic tournament progression (Round of 32, Round of 16, quarter-finals, semi-finals, third place, final).
+- Knockout stage unified in a single **Mata Mata** tab with bracket sections.
 - Betting lock after match start time.
 - Points system:
   - Exact score: **5 points**
   - Correct outcome (win/draw/loss): **3 points**
   - Wrong outcome: **0 points**
-- Admin panel to update scores and reset/reseed tournament data.
+- Admin panel to update scores, configure upcoming knockout pairings, and preload researched qualified teams for Round of 32.
 - Leaderboard ranking by total points.
 
 ## Tech stack

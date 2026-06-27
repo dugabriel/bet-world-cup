@@ -1,0 +1,63 @@
+<%
+  const stageLabelMap = {
+    round_32: '32-Avos',
+    round_16: 'Oitavas',
+    quarter_final: 'Quartas',
+    semi_final: 'Semifinal',
+    third_place: '3º Lugar',
+    final: 'Final'
+  };
+
+  const matchStageLabel = stageLabelMap[match.stage] || match.stage;
+%>
+
+<div class="knockout-config-card glass-card">
+  <form action="/admin/knockout/matches/<%= match._id %>/config" method="POST" class="knockout-config-form">
+    <div class="knockout-config-header">
+      <strong>Jogo <%= match.matchNumber %></strong>
+      <span><%= matchStageLabel %></span>
+    </div>
+
+    <div class="knockout-config-grid">
+      <label>
+        Time A
+        <input type="text" name="teamA" class="form-input config-input-text" value="<%= match.teamA %>" required>
+      </label>
+      <label>
+        Código bandeira A
+        <input type="text" name="teamA_code" class="form-input config-input-code" value="<%= match.teamA_code || '' %>" placeholder="ex: br">
+      </label>
+      <label>
+        Time B
+        <input type="text" name="teamB" class="form-input config-input-text" value="<%= match.teamB %>" required>
+      </label>
+      <label>
+        Código bandeira B
+        <input type="text" name="teamB_code" class="form-input config-input-code" value="<%= match.teamB_code || '' %>" placeholder="ex: ar">
+      </label>
+      <label>
+        Próximo jogo
+        <select name="nextMatchNumber" class="form-input config-select">
+          <option value="">Sem próximo jogo</option>
+          <% availableNextMatches.forEach(nextMatch => { %>
+            <option value="<%= nextMatch.matchNumber %>" <%= match.nextMatchNumber === nextMatch.matchNumber ? 'selected' : '' %>>
+              Jogo <%= nextMatch.matchNumber %> (<%= stageLabelMap[nextMatch.stage] || nextMatch.stage %>)
+            </option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        Slot do vencedor
+        <select name="nextMatchPlaceholder" class="form-input config-select">
+          <option value="">Sem slot</option>
+          <option value="teamA" <%= match.nextMatchPlaceholder === 'teamA' ? 'selected' : '' %>>Time A</option>
+          <option value="teamB" <%= match.nextMatchPlaceholder === 'teamB' ? 'selected' : '' %>>Time B</option>
+        </select>
+      </label>
+    </div>
+
+    <button type="submit" class="btn btn-save-result btn-update">
+      <i class="fa-solid fa-sitemap"></i> Salvar Config
+    </button>
+  </form>
+</div>

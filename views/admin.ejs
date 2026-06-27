@@ -1,6 +1,16 @@
 <%- include('partials/header') %>
 
 <div class="admin-container">
+  <%
+    const knockoutSections = [
+      { key: 'round_32', title: '32-Avos de Final' },
+      { key: 'round_16', title: 'Oitavas de Final' },
+      { key: 'quarter_final', title: 'Quartas de Final' },
+      { key: 'semi_final', title: 'Semifinais' },
+      { key: 'finals', title: 'Decisões Finais', stages: ['third_place', 'final'] }
+    ];
+  %>
+
   <div class="page-header admin-header glass-card">
     <div>
       <h1 class="page-title"><i class="fa-solid fa-gears page-title-icon"></i> Painel do Administrador</h1>
@@ -40,11 +50,7 @@
 
     <div class="stage-section-title">Mata-Mata</div>
     <div class="stage-tabs-row knockouts-row">
-      <button class="stage-tab-btn" data-stage="round_32" onclick="switchStage('round_32')">32-Avos</button>
-      <button class="stage-tab-btn" data-stage="round_16" onclick="switchStage('round_16')">Oitavas</button>
-      <button class="stage-tab-btn" data-stage="quarter_final" onclick="switchStage('quarter_final')">Quartas</button>
-      <button class="stage-tab-btn" data-stage="semi_final" onclick="switchStage('semi_final')">Semifinal</button>
-      <button class="stage-tab-btn" data-stage="finals" onclick="switchStage('finals')">Finais</button>
+      <button class="stage-tab-btn" data-stage="mata_mata" onclick="switchStage('mata_mata')">Mata Mata</button>
     </div>
   </div>
 
@@ -61,31 +67,49 @@
       </div>
     <% }) %>
 
-    <!-- Knockouts -->
-    <% ['round_32', 'round_16', 'quarter_final', 'semi_final'].forEach(stage => { %>
-      <div id="stage-<%= stage %>" class="stage-matches-container">
-        <h2 class="stage-title">
-          Resultados - 
-          <%= stage === 'round_32' ? 'Dezesseis-avos de Final (32-Avos)' : '' %>
-          <%= stage === 'round_16' ? 'Oitavas de Final' : '' %>
-          <%= stage === 'quarter_final' ? 'Quartas de Final' : '' %>
-          <%= stage === 'semi_final' ? 'Semifinais' : '' %>
-        </h2>
+    <!-- Knockout -->
+    <div id="stage-mata_mata" class="stage-matches-container">
+      <h2 class="stage-title">Resultados - Mata Mata</h2>
+
+      <% knockoutSections.forEach(section => { %>
+        <%
+          const sectionStages = section.stages || [section.key];
+          const sectionMatches = matches.filter(m => sectionStages.includes(m.stage));
+        %>
+        <% if (sectionMatches.length > 0) { %>
+          <div class="knockout-stage-section">
+            <h3 class="knockout-stage-subtitle"><%= section.title %></h3>
+            <div class="admin-grid">
+              <% sectionMatches.forEach(match => { %>
+                <%- include('partials/admin_match_card', { match: match }) %>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+      <% }) %>
+
+      <div class="knockout-config-panel glass-card">
+        <div class="knockout-config-panel-header">
+          <div>
+            <h3>Configuração de chaveamento</h3>
+            <p>Defina manualmente os próximos confrontos do mata mata e ajuste os times quando necessário.</p>
+          </div>
+          <form action="/admin/knockout/load-researched" method="POST">
+            <button type="submit" class="btn btn-update">
+              <i class="fa-solid fa-magnifying-glass"></i> Aplicar classificados pesquisados
+            </button>
+          </form>
+        </div>
+        <p class="knockout-source-note">
+          Fonte utilizada para pré-preenchimento dos classificados: <a href="<%= researchedKnockoutSource %>" target="_blank" rel="noreferrer"><%= researchedKnockoutSource %></a>
+        </p>
+
         <div class="admin-grid">
-          <% matches.filter(m => m.stage === stage).forEach(match => { %>
-            <%- include('partials/admin_match_card', { match: match }) %>
+          <% knockoutMatches.forEach(match => { %>
+            <% const availableNextMatches = knockoutMatches.filter(next => next.matchNumber > match.matchNumber); %>
+            <%- include('partials/admin_knockout_config_row', { match: match, availableNextMatches: availableNextMatches }) %>
           <% }) %>
         </div>
-      </div>
-    <% }) %>
-
-    <!-- Finals (Final and Third Place) -->
-    <div id="stage-finals" class="stage-matches-container">
-      <h2 class="stage-title">Resultados - Decisões Finais</h2>
-      <div class="admin-grid">
-        <% matches.filter(m => m.stage === 'third_place' || m.stage === 'final').forEach(match => { %>
-          <%- include('partials/admin_match_card', { match: match }) %>
-        <% }) %>
       </div>
     </div>
   </div>

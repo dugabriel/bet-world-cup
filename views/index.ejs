@@ -1,6 +1,25 @@
 <%- include('partials/header') %>
 
 <div class="dashboard-container">
+  <%
+    const knockoutSections = [
+      { key: 'round_32', title: '32-Avos de Final' },
+      { key: 'round_16', title: 'Oitavas de Final' },
+      { key: 'quarter_final', title: 'Quartas de Final' },
+      { key: 'semi_final', title: 'Semifinais' },
+      { key: 'finals', title: 'Decisões Finais', stages: ['third_place', 'final'] }
+    ];
+
+    const knockoutByStage = {
+      round_32: matches.filter(m => m.stage === 'round_32').sort((a, b) => a.matchNumber - b.matchNumber),
+      round_16: matches.filter(m => m.stage === 'round_16').sort((a, b) => a.matchNumber - b.matchNumber),
+      quarter_final: matches.filter(m => m.stage === 'quarter_final').sort((a, b) => a.matchNumber - b.matchNumber),
+      semi_final: matches.filter(m => m.stage === 'semi_final').sort((a, b) => a.matchNumber - b.matchNumber),
+      final: matches.filter(m => m.stage === 'final').sort((a, b) => a.matchNumber - b.matchNumber),
+      third_place: matches.filter(m => m.stage === 'third_place').sort((a, b) => a.matchNumber - b.matchNumber)
+    };
+  %>
+
   <!-- Tabs Navigation -->
   <div class="main-tabs glass-card">
     <button class="tab-btn active" onclick="switchMainTab('jogos-tab')">
@@ -17,11 +36,7 @@
     <div class="stage-tabs-wrapper glass-card">
       <div class="stage-tabs-row">
         <button class="stage-tab-btn active" data-stage="groups_all" onclick="switchStage('groups_all')">Fase de Grupos</button>
-        <button class="stage-tab-btn" data-stage="round_32" onclick="switchStage('round_32')">32-Avos</button>
-        <button class="stage-tab-btn" data-stage="round_16" onclick="switchStage('round_16')">Oitavas</button>
-        <button class="stage-tab-btn" data-stage="quarter_final" onclick="switchStage('quarter_final')">Quartas</button>
-        <button class="stage-tab-btn" data-stage="semi_final" onclick="switchStage('semi_final')">Semifinal</button>
-        <button class="stage-tab-btn" data-stage="finals" onclick="switchStage('finals')">Finais</button>
+        <button class="stage-tab-btn" data-stage="mata_mata" onclick="switchStage('mata_mata')">Mata Mata</button>
         <button class="stage-tab-btn" data-stage="champion" onclick="switchStage('champion')">Campeão</button>
       </div>
     </div>
@@ -37,31 +52,87 @@
         </div>
       </div>
 
-      <!-- Knockouts -->
-      <% ['round_32', 'round_16', 'quarter_final', 'semi_final'].forEach(stage => { %>
-        <div id="stage-<%= stage %>" class="stage-matches-container">
-          <h2 class="stage-title">
-            <%= stage === 'round_32' ? 'Dezesseis-avos de Final (Rodada de 32)' : '' %>
-            <%= stage === 'round_16' ? 'Oitavas de Final' : '' %>
-            <%= stage === 'quarter_final' ? 'Quartas de Final' : '' %>
-            <%= stage === 'semi_final' ? 'Semifinais' : '' %>
-          </h2>
-          <div class="matches-grid">
-            <% matches.filter(m => m.stage === stage).forEach(match => { %>
-              <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
-            <% }) %>
-          </div>
-        </div>
-      <% }) %>
+      <!-- Knockout Stage -->
+      <div id="stage-mata_mata" class="stage-matches-container">
+        <h2 class="stage-title">Chaveamento do Mata Mata</h2>
 
-      <!-- Finals (Final and Third Place) -->
-      <div id="stage-finals" class="stage-matches-container">
-        <h2 class="stage-title">Decisões Finais</h2>
-        <div class="matches-grid">
-          <% matches.filter(m => m.stage === 'third_place' || m.stage === 'final').forEach(match => { %>
-            <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
-          <% }) %>
+        <div class="knockout-bracket-wrapper glass-card">
+          <div class="knockout-bracket-scroll">
+            <div class="knockout-bracket-board">
+              <div class="knockout-round round-32">
+                <h3 class="knockout-round-title">32-Avos</h3>
+                <div class="knockout-round-matches">
+                  <% knockoutByStage.round_32.forEach(match => { %>
+                    <%- include('partials/knockout_bracket_match', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+                  <% }) %>
+                </div>
+              </div>
+
+              <div class="knockout-round round-16">
+                <h3 class="knockout-round-title">Oitavas</h3>
+                <div class="knockout-round-matches">
+                  <% knockoutByStage.round_16.forEach(match => { %>
+                    <%- include('partials/knockout_bracket_match', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+                  <% }) %>
+                </div>
+              </div>
+
+              <div class="knockout-round round-qf">
+                <h3 class="knockout-round-title">Quartas</h3>
+                <div class="knockout-round-matches">
+                  <% knockoutByStage.quarter_final.forEach(match => { %>
+                    <%- include('partials/knockout_bracket_match', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+                  <% }) %>
+                </div>
+              </div>
+
+              <div class="knockout-round round-sf">
+                <h3 class="knockout-round-title">Semifinal</h3>
+                <div class="knockout-round-matches">
+                  <% knockoutByStage.semi_final.forEach(match => { %>
+                    <%- include('partials/knockout_bracket_match', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+                  <% }) %>
+                </div>
+              </div>
+
+              <div class="knockout-round round-final">
+                <h3 class="knockout-round-title">Final</h3>
+                <div class="knockout-round-matches">
+                  <% knockoutByStage.final.forEach(match => { %>
+                    <%- include('partials/knockout_bracket_match', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+                  <% }) %>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <% if (knockoutByStage.third_place.length > 0) { %>
+            <div class="knockout-third-place-block">
+              <h3 class="knockout-round-title">3º Lugar</h3>
+              <% knockoutByStage.third_place.forEach(match => { %>
+                <%- include('partials/knockout_bracket_match', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+              <% }) %>
+            </div>
+          <% } %>
         </div>
+
+        <h3 class="knockout-stage-subtitle">Jogos do mata mata para palpitar</h3>
+        <% knockoutSections.forEach(section => { %>
+          <%
+            const sectionStages = section.stages || [section.key];
+            const sectionMatches = matches.filter(m => sectionStages.includes(m.stage));
+          %>
+          <% if (sectionMatches.length > 0) { %>
+            <div class="knockout-stage-section">
+              <h3 class="knockout-stage-subtitle"><%= section.title %></h3>
+              <div class="matches-grid">
+                <% sectionMatches.forEach(match => { %>
+                  <%- include('partials/match_card', { match: match, userBetsMap: userBetsMap, currentDate: currentDate }) %>
+                <% }) %>
+              </div>
+            </div>
+          <% } %>
+        <% }) %>
       </div>
 
       <div id="stage-champion" class="stage-matches-container">

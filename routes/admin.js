@@ -9,15 +9,24 @@ const {
   progressKnockoutMatch, 
   updateBetsAndUserScores 
 } = require('../services/tournamentService');
+const {
+  RESEARCHED_KNOCKOUT_SOURCE,
+  applyResearchedRound32Matches
+} = require('../services/knockoutConfigService');
 
 const router = express.Router();
+const KNOCKOUT_STAGES = ['round_32', 'round_16', 'quarter_final', 'semi_final', 'third_place', 'final'];
 
 router.get('/admin', ensureAdmin, async (req, res) => {
   try {
     const matches = await Match.find().sort({ matchNumber: 1 });
+    const knockoutMatches = matches.filter(match => KNOCKOUT_STAGES.includes(match.stage));
+
     res.render('admin', { 
       user: req.user, 
       matches,
+      knockoutMatches,
+      researchedKnockoutSource: RESEARCHED_KNOCKOUT_SOURCE,
       successMsg: req.query.success || null,
       errorMsg: req.query.error || null
     });
@@ -27,6 +36,68 @@ router.get('/admin', ensureAdmin, async (req, res) => {
       message: 'Erro ao carregar o painel administrativo.',
       user: req.user
     });
+  }
+});
+
+router.post('/admin/knockout/load-researched', ensureAdmin, async (req, res) => {
+  try {
+    const round32Matches = await Match.find({ stage: 'round_32' }).sort({ matchNumber: 1 });
+    const updatedCount = await applyResearchedRound32Matches(round32Matches);
+
+    res.redirect(`/admin?success=${encodeURIComponent(`Classificados pesquisados aplicados no Mata Mata (${updatedCount} jogos atualizados).`)}`);
+  } catch (err) {
+    console.error(err);
+    res.redirect(`/admin?error=${encodeURIComponent('Erro ao aplicar os classificados pesquisados do mata mata.')}`);
+  }
+});
+
+router.post('/admin/knockout/matches/:id/config', ensureAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const {
+      teamA,
+      teamB,
+      teamA_code,
+      teamB_code,
+      nextMatchNumber,
+      nextMatchPlaceholder
+    } = req.body;
+
+    const normalizedTeamA = (teamA || '').trim();
+    const normalizedTeamB = (teamB || '').trim();
+
+    if (!normalizedTeamA || !normalizedTeamB) {
+      return res.redirect(`/admin?error=${encodeURIComponent('Configuração inválida: os dois times do mata mata são obrigatórios.')}`);
+    }
+
+    const normalizedTeamACode = (teamA_code || '').trim().toLowerCase();
+    const normalizedTeamBCode = (teamB_code || '').trim().toLowerCase();
+
+    const match = await Match.findById(id);
+    if (!match) {
+      return res.redirect(`/admin?error=${encodeURIComponent('Partida não encontrada para configurar o mata mata.')}`);
+    }
+
+    const parsedNextMatch = parseInt(nextMatchNumber, 10);
+    const hasNextMatch = !isNaN(parsedNextMatch);
+
+    if (hasNextMatch && !['teamA', 'teamB'].includes(nextMatchPlaceholder)) {
+      return res.redirect(`/admin?error=${encodeURIComponent('Configuração inválida: escolha o slot do vencedor (Time A ou Time B).')}`);
+    }
+
+    match.teamA = normalizedTeamA;
+    match.teamB = normalizedTeamB;
+    match.teamA_code = normalizedTeamACode;
+    match.teamB_code = normalizedTeamBCode;
+    match.nextMatchNumber = hasNextMatch ? parsedNextMatch : null;
+    match.nextMatchPlaceholder = hasNextMatch ? nextMatchPlaceholder : null;
+
+    await match.save();
+
+    res.redirect(`/admin?success=${encodeURIComponent(`Configuração do mata mata atualizada no jogo ${match.matchNumber}.`)}`);
+  } catch (err) {
+    console.error(err);
+    res.redirect(`/admin?error=${encodeURIComponent('Erro interno ao salvar a configuração do mata mata.')}`);
   }
 });
 
