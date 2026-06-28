@@ -96,13 +96,10 @@
           </div>
           <form action="/admin/knockout/load-researched" method="POST">
             <button type="submit" class="btn btn-update">
-              <i class="fa-solid fa-magnifying-glass"></i> Aplicar classificados pesquisados
+              <i class="fa-solid fa-rotate"></i> Recalcular classificados reais
             </button>
           </form>
         </div>
-        <p class="knockout-source-note">
-          Fonte utilizada para pré-preenchimento dos classificados: <a href="<%= researchedKnockoutSource %>" target="_blank" rel="noreferrer"><%= researchedKnockoutSource %></a>
-        </p>
 
         <div class="admin-grid">
           <% knockoutMatches.forEach(match => { %>

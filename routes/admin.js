@@ -9,10 +9,6 @@ const {
   progressKnockoutMatch, 
   updateBetsAndUserScores 
 } = require('../services/tournamentService');
-const {
-  RESEARCHED_KNOCKOUT_SOURCE,
-  applyResearchedRound32Matches
-} = require('../services/knockoutConfigService');
 
 const router = express.Router();
 const KNOCKOUT_STAGES = ['round_32', 'round_16', 'quarter_final', 'semi_final', 'third_place', 'final'];
@@ -26,7 +22,6 @@ router.get('/admin', ensureAdmin, async (req, res) => {
       user: req.user, 
       matches,
       knockoutMatches,
-      researchedKnockoutSource: RESEARCHED_KNOCKOUT_SOURCE,
       successMsg: req.query.success || null,
       errorMsg: req.query.error || null
     });
@@ -41,13 +36,16 @@ router.get('/admin', ensureAdmin, async (req, res) => {
 
 router.post('/admin/knockout/load-researched', ensureAdmin, async (req, res) => {
   try {
-    const round32Matches = await Match.find({ stage: 'round_32' }).sort({ matchNumber: 1 });
-    const updatedCount = await applyResearchedRound32Matches(round32Matches);
+    const resolved = await resolveGroupStageAndProgress();
 
-    res.redirect(`/admin?success=${encodeURIComponent(`Classificados pesquisados aplicados no Mata Mata (${updatedCount} jogos atualizados).`)}`);
+    if (!resolved) {
+      return res.redirect(`/admin?error=${encodeURIComponent('A fase de grupos ainda não terminou. O mata mata só pode ser recalculado depois disso.')}`);
+    }
+
+    res.redirect(`/admin?success=${encodeURIComponent('Mata mata recalculado com base nos resultados da fase de grupos.')}`);
   } catch (err) {
     console.error(err);
-    res.redirect(`/admin?error=${encodeURIComponent('Erro ao aplicar os classificados pesquisados do mata mata.')}`);
+    res.redirect(`/admin?error=${encodeURIComponent('Erro ao recalcular o mata mata.')}`);
   }
 });
 

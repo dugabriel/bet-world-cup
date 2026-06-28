@@ -606,6 +606,8 @@ a {
   --k-gap-2: calc(var(--k-match-h) + (2 * var(--k-gap-1)));
   --k-gap-3: calc(var(--k-match-h) + (2 * var(--k-gap-2)));
   --k-gap-4: calc(var(--k-match-h) + (2 * var(--k-gap-3)));
+  --k-link-len: 14px;
+  --k-link-color: rgba(148, 163, 184, 0.55);
   display: flex;
   align-items: stretch;
   gap: 1rem;
@@ -627,19 +629,21 @@ a {
 .knockout-round-matches {
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
-.round-32 .knockout-round-matches { gap: var(--k-gap-1); margin-top: 0; }
-.round-16 .knockout-round-matches { gap: var(--k-gap-2); margin-top: calc((var(--k-match-h) + var(--k-gap-1)) / 2); }
-.round-qf .knockout-round-matches { gap: var(--k-gap-3); margin-top: calc((var(--k-match-h) + var(--k-gap-2)) / 2); }
-.round-sf .knockout-round-matches { gap: var(--k-gap-4); margin-top: calc((var(--k-match-h) + var(--k-gap-3)) / 2); }
+.round-32 .knockout-round-matches { --k-current-gap: var(--k-gap-1); gap: var(--k-gap-1); margin-top: 0; }
+.round-16 .knockout-round-matches { --k-current-gap: var(--k-gap-2); gap: var(--k-gap-2); margin-top: calc((var(--k-match-h) + var(--k-gap-1)) / 2); }
+.round-qf .knockout-round-matches { --k-current-gap: var(--k-gap-3); gap: var(--k-gap-3); margin-top: calc((var(--k-match-h) + var(--k-gap-2)) / 2); }
+.round-sf .knockout-round-matches { --k-current-gap: var(--k-gap-4); gap: var(--k-gap-4); margin-top: calc((var(--k-match-h) + var(--k-gap-3)) / 2); }
 .round-final .knockout-round-matches { gap: 0; margin-top: calc((var(--k-match-h) + var(--k-gap-4)) / 2); }
 
 .knockout-bracket-match {
   padding: 0.55rem 0.65rem;
   border-radius: 10px;
   height: var(--k-match-h);
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
 }
 
 .knockout-bracket-match.finished {
@@ -773,6 +777,44 @@ a {
   justify-content: space-between;
   font-size: 0.72rem;
   color: var(--text-secondary);
+}
+
+/* Bracket connectors */
+.knockout-round:not(.round-final) .knockout-bracket-match::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(var(--k-link-len) * -1);
+  width: var(--k-link-len);
+  border-top: 1px solid var(--k-link-color);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.knockout-round:not(.round-32) .knockout-bracket-match::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--k-link-len) * -1);
+  width: var(--k-link-len);
+  border-top: 1px solid var(--k-link-color);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.knockout-connector-join {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: calc(var(--k-link-len) * -1);
+  height: calc(var(--k-match-h) + var(--k-current-gap));
+  border-right: 1px solid var(--k-link-color);
+  transform: translateY(0);
+  pointer-events: none;
+}
+
+.knockout-round:not(.round-final) .knockout-round-matches .knockout-bracket-match:nth-child(odd) .knockout-connector-join {
+  display: block;
 }
 
 .champion-bet-card {

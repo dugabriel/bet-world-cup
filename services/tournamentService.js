@@ -620,6 +620,18 @@ async function resolveGroupStageAndProgress() {
     '2º Grupo G': groupStandings['G'][1]
   };
 
+  const legacyPlaceholderAliases = {
+    'Vencedor Grupo L': mapping['1º Grupo L'],
+    'Vencedor Grupo K': mapping['1º Grupo K'],
+    '3º Grupo C/E': mapping['Melhor 3º (3)'],
+    '3º Grupo I/J/K': mapping['Melhor 3º (4)'],
+    '3º Grupo A/I/J': mapping['Melhor 3º (6)'],
+    '3º Grupo G/J': mapping['Melhor 3º (7)'],
+    '3º Grupo E/I/L': mapping['Melhor 3º (8)']
+  };
+
+  Object.assign(mapping, legacyPlaceholderAliases);
+
   // Update Round of 32 matches (73 to 88)
   const round32Matches = await Match.find({ stage: 'round_32' });
   

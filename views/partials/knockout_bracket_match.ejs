@@ -15,6 +15,7 @@
 %>
 
 <div class="knockout-bracket-match glass-card <%= isFinished ? 'finished' : '' %>">
+  <span class="knockout-connector-join" aria-hidden="true"></span>
   <div class="knockout-bracket-match-header">Jogo <%= match.matchNumber %></div>
 
   <div class="knockout-team-row <%= winner === 'A' ? 'winner' : '' %>">
