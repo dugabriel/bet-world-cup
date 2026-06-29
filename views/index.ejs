@@ -10,10 +10,20 @@
       { key: 'finals', title: 'Decisões Finais', stages: ['third_place', 'final'] }
     ];
 
+    // Build a lookup map for knockout matches by matchNumber
+    const knockoutMatchMap = {};
+    matches.filter(m => m.stage !== 'group').forEach(m => { knockoutMatchMap[m.matchNumber] = m; });
+
+    // Official FIFA 2026 bracket visual order (top to bottom)
+    // Each R16 match has two R32 feeder matches displayed above/below it
+    const r32BracketOrder = [74, 77, 73, 75, 76, 78, 79, 80, 83, 84, 81, 82, 86, 88, 85, 87];
+    const r16BracketOrder = [89, 90, 91, 92, 93, 94, 95, 96];
+    const qfBracketOrder = [97, 98, 99, 100];
+
     const knockoutByStage = {
-      round_32: matches.filter(m => m.stage === 'round_32').sort((a, b) => a.matchNumber - b.matchNumber),
-      round_16: matches.filter(m => m.stage === 'round_16').sort((a, b) => a.matchNumber - b.matchNumber),
-      quarter_final: matches.filter(m => m.stage === 'quarter_final').sort((a, b) => a.matchNumber - b.matchNumber),
+      round_32: r32BracketOrder.map(n => knockoutMatchMap[n]).filter(Boolean),
+      round_16: r16BracketOrder.map(n => knockoutMatchMap[n]).filter(Boolean),
+      quarter_final: qfBracketOrder.map(n => knockoutMatchMap[n]).filter(Boolean),
       semi_final: matches.filter(m => m.stage === 'semi_final').sort((a, b) => a.matchNumber - b.matchNumber),
       final: matches.filter(m => m.stage === 'final').sort((a, b) => a.matchNumber - b.matchNumber),
       third_place: matches.filter(m => m.stage === 'third_place').sort((a, b) => a.matchNumber - b.matchNumber)

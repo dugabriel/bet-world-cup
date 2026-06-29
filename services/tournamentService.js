@@ -291,15 +291,15 @@ async function seedMatches() {
   // -------------------------------------------------------------------------
   const round32Config = [
     // Match 73: Runner-up A vs Runner-up B
-    { matchNumber: 73, teamA: '2º Grupo A', teamB: '2º Grupo B', nextMatchNumber: 89, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 73, teamA: '2º Grupo A', teamB: '2º Grupo B', nextMatchNumber: 90, nextMatchPlaceholder: 'teamA' },
     // Match 74: Winner E vs Best 3rd (A/B/C/D/F)
-    { matchNumber: 74, teamA: '1º Grupo E', teamB: 'Melhor 3º (1)', nextMatchNumber: 89, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 74, teamA: '1º Grupo E', teamB: 'Melhor 3º (1)', nextMatchNumber: 89, nextMatchPlaceholder: 'teamA' },
     // Match 75: Winner F vs Runner-up C
-    { matchNumber: 75, teamA: '1º Grupo F', teamB: '2º Grupo C', nextMatchNumber: 90, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 75, teamA: '1º Grupo F', teamB: '2º Grupo C', nextMatchNumber: 90, nextMatchPlaceholder: 'teamB' },
     // Match 76: Winner C vs Runner-up F
-    { matchNumber: 76, teamA: '1º Grupo C', teamB: '2º Grupo F', nextMatchNumber: 90, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 76, teamA: '1º Grupo C', teamB: '2º Grupo F', nextMatchNumber: 91, nextMatchPlaceholder: 'teamA' },
     // Match 77: Winner I vs Best 3rd (C/D/F/G/H)
-    { matchNumber: 77, teamA: '1º Grupo I', teamB: 'Melhor 3º (2)', nextMatchNumber: 91, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 77, teamA: '1º Grupo I', teamB: 'Melhor 3º (2)', nextMatchNumber: 89, nextMatchPlaceholder: 'teamB' },
     // Match 78: Runner-up E vs Runner-up I
     { matchNumber: 78, teamA: '2º Grupo E', teamB: '2º Grupo I', nextMatchNumber: 91, nextMatchPlaceholder: 'teamB' },
     // Match 79: Winner A vs Best 3rd (C/E/F/H/I)
@@ -307,21 +307,21 @@ async function seedMatches() {
     // Match 80: Winner L vs Best 3rd (E/H/I/J/K)
     { matchNumber: 80, teamA: '1º Grupo L', teamB: 'Melhor 3º (4)', nextMatchNumber: 92, nextMatchPlaceholder: 'teamB' },
     // Match 81: Winner D vs Best 3rd (B/E/F/I/J)
-    { matchNumber: 81, teamA: '1º Grupo D', teamB: 'Melhor 3º (5)', nextMatchNumber: 93, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 81, teamA: '1º Grupo D', teamB: 'Melhor 3º (5)', nextMatchNumber: 94, nextMatchPlaceholder: 'teamA' },
     // Match 82: Winner G vs Best 3rd (A/E/H/I/J)
-    { matchNumber: 82, teamA: '1º Grupo G', teamB: 'Melhor 3º (6)', nextMatchNumber: 93, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 82, teamA: '1º Grupo G', teamB: 'Melhor 3º (6)', nextMatchNumber: 94, nextMatchPlaceholder: 'teamB' },
     // Match 83: Runner-up K vs Runner-up L
-    { matchNumber: 83, teamA: '2º Grupo K', teamB: '2º Grupo L', nextMatchNumber: 94, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 83, teamA: '2º Grupo K', teamB: '2º Grupo L', nextMatchNumber: 93, nextMatchPlaceholder: 'teamA' },
     // Match 84: Winner H vs Runner-up J
-    { matchNumber: 84, teamA: '1º Grupo H', teamB: '2º Grupo J', nextMatchNumber: 94, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 84, teamA: '1º Grupo H', teamB: '2º Grupo J', nextMatchNumber: 93, nextMatchPlaceholder: 'teamB' },
     // Match 85: Winner B vs Best 3rd (E/F/G/I/J)
-    { matchNumber: 85, teamA: '1º Grupo B', teamB: 'Melhor 3º (7)', nextMatchNumber: 95, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 85, teamA: '1º Grupo B', teamB: 'Melhor 3º (7)', nextMatchNumber: 96, nextMatchPlaceholder: 'teamA' },
     // Match 86: Winner J vs Runner-up H
-    { matchNumber: 86, teamA: '1º Grupo J', teamB: '2º Grupo H', nextMatchNumber: 95, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 86, teamA: '1º Grupo J', teamB: '2º Grupo H', nextMatchNumber: 95, nextMatchPlaceholder: 'teamA' },
     // Match 87: Winner K vs Best 3rd (D/E/I/J/L)
-    { matchNumber: 87, teamA: '1º Grupo K', teamB: 'Melhor 3º (8)', nextMatchNumber: 96, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 87, teamA: '1º Grupo K', teamB: 'Melhor 3º (8)', nextMatchNumber: 96, nextMatchPlaceholder: 'teamB' },
     // Match 88: Runner-up D vs Runner-up G
-    { matchNumber: 88, teamA: '2º Grupo D', teamB: '2º Grupo G', nextMatchNumber: 96, nextMatchPlaceholder: 'teamB' }
+    { matchNumber: 88, teamA: '2º Grupo D', teamB: '2º Grupo G', nextMatchNumber: 95, nextMatchPlaceholder: 'teamB' }
   ];
 
   const r32Venues = [
@@ -369,14 +369,14 @@ async function seedMatches() {
   // 3. Round of 16 — Matches 89–96
   // -------------------------------------------------------------------------
   const round16Config = [
-    { matchNumber: 89, teamA: 'Vencedor Jogo 73', teamB: 'Vencedor Jogo 74', nextMatchNumber: 97, nextMatchPlaceholder: 'teamA' },
-    { matchNumber: 90, teamA: 'Vencedor Jogo 75', teamB: 'Vencedor Jogo 76', nextMatchNumber: 97, nextMatchPlaceholder: 'teamB' },
-    { matchNumber: 91, teamA: 'Vencedor Jogo 77', teamB: 'Vencedor Jogo 78', nextMatchNumber: 98, nextMatchPlaceholder: 'teamA' },
-    { matchNumber: 92, teamA: 'Vencedor Jogo 79', teamB: 'Vencedor Jogo 80', nextMatchNumber: 98, nextMatchPlaceholder: 'teamB' },
-    { matchNumber: 93, teamA: 'Vencedor Jogo 81', teamB: 'Vencedor Jogo 82', nextMatchNumber: 99, nextMatchPlaceholder: 'teamA' },
-    { matchNumber: 94, teamA: 'Vencedor Jogo 83', teamB: 'Vencedor Jogo 84', nextMatchNumber: 99, nextMatchPlaceholder: 'teamB' },
-    { matchNumber: 95, teamA: 'Vencedor Jogo 85', teamB: 'Vencedor Jogo 86', nextMatchNumber: 100, nextMatchPlaceholder: 'teamA' },
-    { matchNumber: 96, teamA: 'Vencedor Jogo 87', teamB: 'Vencedor Jogo 88', nextMatchNumber: 100, nextMatchPlaceholder: 'teamB' }
+    { matchNumber: 89, teamA: 'Vencedor Jogo 74', teamB: 'Vencedor Jogo 77', nextMatchNumber: 97, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 90, teamA: 'Vencedor Jogo 73', teamB: 'Vencedor Jogo 75', nextMatchNumber: 97, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 91, teamA: 'Vencedor Jogo 76', teamB: 'Vencedor Jogo 78', nextMatchNumber: 99, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 92, teamA: 'Vencedor Jogo 79', teamB: 'Vencedor Jogo 80', nextMatchNumber: 99, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 93, teamA: 'Vencedor Jogo 83', teamB: 'Vencedor Jogo 84', nextMatchNumber: 98, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 94, teamA: 'Vencedor Jogo 81', teamB: 'Vencedor Jogo 82', nextMatchNumber: 98, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 95, teamA: 'Vencedor Jogo 86', teamB: 'Vencedor Jogo 88', nextMatchNumber: 100, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 96, teamA: 'Vencedor Jogo 85', teamB: 'Vencedor Jogo 87', nextMatchNumber: 100, nextMatchPlaceholder: 'teamB' }
   ];
 
   // Exact UTC kickoff times for each R16 match (matches 89–96)
@@ -406,8 +406,8 @@ async function seedMatches() {
   // -------------------------------------------------------------------------
   const qfConfig = [
     { matchNumber: 97, teamA: 'Vencedor Jogo 89', teamB: 'Vencedor Jogo 90', nextMatchNumber: 101, nextMatchPlaceholder: 'teamA' },
-    { matchNumber: 98, teamA: 'Vencedor Jogo 91', teamB: 'Vencedor Jogo 92', nextMatchNumber: 101, nextMatchPlaceholder: 'teamB' },
-    { matchNumber: 99, teamA: 'Vencedor Jogo 93', teamB: 'Vencedor Jogo 94', nextMatchNumber: 102, nextMatchPlaceholder: 'teamA' },
+    { matchNumber: 98, teamA: 'Vencedor Jogo 93', teamB: 'Vencedor Jogo 94', nextMatchNumber: 101, nextMatchPlaceholder: 'teamB' },
+    { matchNumber: 99, teamA: 'Vencedor Jogo 91', teamB: 'Vencedor Jogo 92', nextMatchNumber: 102, nextMatchPlaceholder: 'teamA' },
     { matchNumber: 100, teamA: 'Vencedor Jogo 95', teamB: 'Vencedor Jogo 96', nextMatchNumber: 102, nextMatchPlaceholder: 'teamB' }
   ];
 
